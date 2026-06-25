@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pecel Lele & Nasi Uduk Mas Igek — Premium Layout</title>
+  <meta name="description" content="Mas Igek — sajian pecel lele & nasi uduk dengan cita rasa tradisi dalam penyajian higienis dan modern. Lihat menu andalan dan kontak kami." />
+  <style>
+    :root{
+      --bg-bersih:#ffffff; --bg-aksen:#fafafa; --emas-premium:#D4AF37;
+      --hijau-tua:#1B5E20; --teks-utama:#111111; --teks-sekunder:#666666;
+      --max-width:1100px;
+    }
+    /* Skip link */
+    .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+    .skip-link:focus{left:10px;top:10px;width:auto;height:auto;padding:8px 12px;background:#000;color:#fff;border-radius:4px;z-index:9999}
+
+    html,body{height:100%}
+    body{
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;margin:0;color:var(--teks-utama);
+      background:var(--bg-bersih);display:flex;flex-direction:column;min-height:100vh;
+    }
+    nav{
+      background: rgba(255,255,255,0.95); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      border-bottom:1px solid #EAEAEA; padding:16px 20px; position:fixed;top:0;left:0;right:0;z-index:100;
+      display:flex;justify-content:space-between;align-items:center;
+    }
+    .brand a{color:var(--hijau-tua);text-decoration:none;font-weight:800;font-size:1.25rem}
+    nav ul{list-style:none;margin:0;padding:0;display:flex;gap:14px}
+    nav a{color:var(--teks-sekunder);text-decoration:none;font-weight:600;text-transform:uppercase;padding:6px 8px;border-radius:4px}
+    nav a:hover, nav a[aria-current="page"]{color:var(--emas-premium);box-shadow:0 0 0 3px rgba(212,175,55,0.12)}
+
+    main{padding:96px 20px 40px;max-width:var(--max-width);margin:0 auto;width:100%;box-sizing:border-box;flex:1;outline:none}
+    .hero-banner{background:var(--bg-aksen);padding:48px 20px;border-radius:6px;margin-bottom:24px;border-top:4px solid var(--emas-premium);text-align:center}
+    .hero-banner h2{margin:0 0 12px;font-size:2rem}
+    .hero-banner p{color:var(--teks-sekunder);max-width:720px;margin:0 auto;line-height:1.6}
+
+    .section-title{text-align:center;font-size:1.25rem;letter-spacing:2px;text-transform:uppercase;margin:26px 0;color:var(--teks-utama)}
+
+    .andalan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-bottom:36px}
+    .menu-grid-20{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+
+    .menu-card{background:var(--bg-bersih);padding:12px;border:1px solid #EEEEEE;text-align:center;transition:box-shadow .25s,border-color .25s,transform .35s;border-radius:8px;display:flex;flex-direction:column;gap:8px}
+    .menu-card:hover{box-shadow:0 10px 25px rgba(0,0,0,.05);border-color:var(--emas-premium);transform:translateY(-4px)}
+    .foto-produk{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#F5F5F5}
+    .menu-card h4{margin:6px 0 2px;font-size:1.05rem}
+    .harga-placeholder{color:var(--emas-premium);font-weight:700;font-size:.95rem;margin-top:auto}
+
+    /* Filter & pagination controls */
+    .controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .filter-btn{padding:8px 12px;border-radius:6px;border:1px solid #ddd;background:#fff;cursor:pointer}
+    .filter-btn[aria-pressed="true"]{background:var(--emas-premium);color:#fff;border-color:var(--emas-premium)}
+
+    .pagination{display:flex;gap:8px;align-items:center}
+    .page-btn{padding:6px 10px;border-radius:6px;border:1px solid #ddd;background:#fff;cursor:pointer}
+    .page-btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+
+    /* Modal */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:300;padding:20px}
+    .modal-overlay.open{display:flex}
+    .modal{background:#fff;border-radius:10px;max-width:720px;width:100%;box-shadow:0 20px 40px rgba(0,0,0,.2);overflow:hidden;display:flex;flex-direction:column}
+    .modal .media{width:100%;height:300px;object-fit:cover;background:#eee}
+    .modal .content{padding:16px;display:flex;flex-direction:column;gap:8px}
+    .modal h3{margin:0;font-size:1.2rem}
+    .modal p{margin:0;color:var(--teks-sekunder)}
+    .modal .meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:6px;border:none;cursor:pointer}
+    .btn-primary{background:var(--hijau-tua);color:#fff}
+    .btn-ghost{background:transparent;border:1px solid #ddd}
+    .modal .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+
+    footer{background:#111;color:#fff;padding:24px 20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .footer-right-contact{text-align:right;color:#bbb;line-height:1.6}
+    .footer-right-contact a{color:var(--emas-premium);text-decoration:none}
+
+    @media (max-width:600px){
+      .modal .media{height:200px}
+      .footer-right-contact{text-align:left;width:100%}
+      main{padding:88px 12px 28px}
+      .controls{flex-direction:column;align-items:center}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .menu-card, a, button{transition:none!important}
+    }
+    a:focus, button:focus{outline:3px solid rgba(0,0,0,.08);outline-offset:3px}
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Lompat ke konten</a>
+
+  <nav aria-label="Navigasi utama">
+    <div class="brand"><a href="#" id="brand-link">MAS IGEK</a></div>
+    <ul>
+      <li><a href="#" data-page="beranda" id="nav-beranda" aria-current="page">Beranda</a></li>
+      <li><a href="#" data-page="menu" id="nav-menu">Menu</a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content" tabindex="-1">
+    <section id="page-beranda" class="page" aria-labelledby="judul-beranda">
+      <div class="hero-banner" role="region" aria-labelledby="judul-beranda">
+        <h2 id="judul-beranda">Pecel Lele & Nasi Uduk</h2>
+        <p>Menghadirkan cita rasa tradisi tenda legendaris ke ruang saji higienis dan modern. Setiap hidangan dipilih bahan terbaik agar rasa konsisten untuk Anda.</p>
+      </div>
+
+      <div class="section-title">5 Menu Andalan Kami</div>
+      <div id="andalanGrid" class="andalan-grid" role="list"></div>
+    </section>
+
+    <section id="page-menu" class="page" hidden aria-labelledby="judul-menu">
+      <h3 id="judul-menu" class="section-title">Daftar Menu Selengkapnya</h3>
+
+      <div class="controls" aria-hidden="false">
+        <div class="filters" id="filterContainer" role="toolbar" aria-label="Filter kategori"></div>
+        <div id="paginationContainer" class="pagination" aria-label="Kontrol halaman"></div>
+      </div>
+
+      <div id="menuGrid" class="menu-grid-20" role="list"></div>
+
+      <!-- pagination duplicate under grid for easier reach -->
+      <div style="display:flex;justify-content:center;margin-top:18px;">
+        <div id="paginationContainerBottom" class="pagination" aria-label="Kontrol halaman bawah"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-left"><p>&copy; 2026 Restoran Mas Igek. All Rights Reserved.</p></div>
+    <div class="footer-right-contact">
+      no: 0812-3456-7890<br>
+      link untuk wa: <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">wa.me/masigek</a><br>
+      lokasi: Jl. Kuliner Premium No. 15<br>
+      buka jam: 16.00 - 23.00 WIB
+    </div>
+  </footer>
+
+  <!-- Modal detail menu -->
+  <div id="modalOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document" aria-labelledby="modalTitle">
+      <img id="modalImage" class="media" alt="">
+      <div class="content">
+        <h3 id="modalTitle">Nama Menu</h3>
+        <p id="modalDescription">Deskripsi singkat menu.</p>
+        <div class="meta">
+          <div id="modalPrice" class="harga-placeholder">Rp --.--</div>
+          <div id="modalTag" style="color:var(--teks-sekunder);font-size:.9rem"></div>
+        </div>
+        <div class="actions">
+          <button id="modalClose" class="btn btn-ghost">Tutup</button>
+          <a id="modalOrder" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Pesan via WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // CONFIG
+    const phoneNumber = "6281234567890"; // tanpa tanda +
+    const pageSize = 8; // ubah jumlah item per halaman di sini
+
+    // DATA: ganti URL gambar & detail sesuai data asli.
+    const menuData = [
+      { id: "and1", name: "Lele Goreng Garing", price: "Rp 22.000", description: "Lele pilihan digoreng garing, disajikan dengan sambal terasi rahasia.", tag: "Andalan",
+        images: { small: "TEMPEL_LINK_ANDALAN_1_small.jpg", medium: "TEMPEL_LINK_ANDALAN_1_med.jpg", large: "TEMPEL_LINK_ANDALAN_1_lg.jpg", default: "TEMPEL_LINK_ANDALAN_1.jpg" }
+      },
+      { id: "and2", name: "Nasi Uduk Spesial", price: "Rp 18.000", description: "Nasi uduk harum santan, lengkap dengan orek tempe dan sambal.", tag: "Andalan",
+        images: { small: "TEMPEL_LINK_ANDALAN_2_small.jpg", medium: "TEMPEL_LINK_ANDALAN_2_med.jpg", large: "TEMPEL_LINK_ANDALAN_2_lg.jpg", default: "TEMPEL_LINK_ANDALAN_2.jpg" }
+      },
+      { id: "and3", name: "Ayam Bakar Rempah", price: "Rp 28.000", description: "Ayam bakar bumbu rempah khas, empuk & beraroma.", tag: "Andalan",
+        images: { small: "TEMPEL_LINK_ANDALAN_3_small.jpg", medium: "TEMPEL_LINK_ANDALAN_3_med.jpg", large: "TEMPEL_LINK_ANDALAN_3_lg.jpg", default: "TEMPEL_LINK_ANDALAN_3.jpg" }
+      },
+      { id: "and4", name: "Sambal Terasi Matang", price: "Rp 5.000", description: "Sambal terasi matang pedas nikmat sebagai pelengkap.", tag: "Andalan",
+        images: { small: "TEMPEL_LINK_ANDALAN_4_small.jpg", medium: "TEMPEL_LINK_ANDALAN_4_med.jpg", large: "TEMPEL_LINK_ANDALAN_4_lg.jpg", default: "TEMPEL_LINK_ANDALAN_4.jpg" }
+      },
+      { id: "and5", name: "Es Jeruk Peras Murni", price: "Rp 12.000", description: "Es jeruk peras segar tanpa pemanis buatan.", tag: "Andalan",
+        images: { small: "TEMPEL_LINK_ANDALAN_5_small.jpg", medium: "TEMPEL_LINK_ANDALAN_5_med.jpg", large: "TEMPEL_LINK_ANDALAN_5_lg.jpg", default: "TEMPEL_LINK_ANDALAN_5.jpg" }
+      },
+      // contoh item tambahan (lengkapi sesuai kebutuhan hingga 20+)
+      { id: "m6", name: "Tahu Tempe Bacem", price: "Rp 10.000", description: "Tahu tempe bacem manis gurih.", tag: "Samping",
+        images: { small: "TEMPEL_LINK_MENU_6_small.jpg", medium: "TEMPEL_LINK_MENU_6_med.jpg", large: "TEMPEL_LINK_MENU_6_lg.jpg", default: "TEMPEL_LINK_MENU_6.jpg" }
+      },
+      { id: "m7", name: "Pecel Lele Paket Hemat", price: "Rp 30.000", description: "Paket hemat lengkap nasi + lalapan + sambal.", tag: "Paket",
+        images: { small: "TEMPEL_LINK_MENU_7_small.jpg", medium: "TEMPEL_LINK_MENU_7_med.jpg", large: "TEMPEL_LINK_MENU_7_lg.jpg", default: "TEMPEL_LINK_MENU_7.jpg" }
+      },
+      { id: "m8", name: "Kerupuk Kriuk", price: "Rp 3.000", description: "Kerupuk renyah sebagai pelengkap.", tag: "Samping",
+        images: { small: "TEMPEL_LINK_MENU_8_small.jpg", medium: "TEMPEL_LINK_MENU_8_med.jpg", large: "TEMPEL_LINK_MENU_8_lg.jpg", default: "TEMPEL_LINK_MENU_8.jpg" }
+      },
+      { id: "m9", name: "Es Teh Manis", price: "Rp 6.000", description: "Es teh manis segar.", tag: "Minuman",
+        images: { small: "TEMPEL_LINK_MENU_9_small.jpg", medium: "TEMPEL_LINK_MENU_9_med.jpg", large: "TEMPEL_LINK_MENU_9_lg.jpg", default: "TEMPEL_LINK_MENU_9.jpg" }
+      },
+      { id: "m10", name: "Nasi Putih", price: "Rp 5.000", description: "Nasi putih pulen.", tag: "Samping",
+        images: { small: "TEMPEL_LINK_MENU_10_small.jpg", medium: "TEMPEL_LINK_MENU_10_med.jpg", large: "TEMPEL_LINK_MENU_10_lg.jpg", default: "TEMPEL_LINK_MENU_10.jpg" }
+      }
+      // tambahkan sampai 20+ sesuai data Anda
+    ];
+
+    // Helper: build srcset string jika tersedia
+    function buildSrcset(img){
+      if(!img) return "";
+      const parts = [];
+      if(img.small) parts.push(`${img.small} 480w`);
+      if(img.medium) parts.push(`${img.medium} 800w`);
+      if(img.large) parts.push(`${img.large} 1200w`);
+      return parts.join(", ");
+    }
+
+    // Render kartu menu
+    function createCard(item){
+      const article = document.createElement('article');
+      article.className = 'menu-card';
+      article.setAttribute('role','listitem');
+      article.tabIndex = 0;
+      article.dataset.id = item.id;
+
+      const img = document.createElement('img');
+      img.className = 'foto-produk';
+      img.alt = item.name;
+      img.loading = 'lazy';
+      img.src = item.images && item.images.default ? item.images.default : '';
+      const srcset = buildSrcset(item.images);
+      if(srcset) img.srcset = srcset;
+      img.sizes = '(max-width:600px) 100vw, 33vw';
+
+      const h4 = document.createElement('h4');
+      h4.textContent = item.name;
+
+      const price = document.createElement('div');
+      price.className = 'harga-placeholder';
+      price.textContent = item.price || 'Rp --.--';
+
+      article.appendChild(img);
+      article.appendChild(h4);
+      article.appendChild(price);
+
+      article.addEventListener('click', () => openModal(item));
+      article.addEventListener('keydown', (ev) => {
+        if(ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openModal(item); }
+      });
+
+      return article;
+    }
+
+    // Populate andalan & menu (with filter & pagination)
+    let currentFilter = 'Semua';
+    let currentPage = 1;
+    let filteredItems = [...menuData];
+
+    function getCategories(){
+      const cats = new Set(menuData.map(i => i.tag || 'Lainnya'));
+      return ['Semua', ...Array.from(cats).sort()];
+    }
+
+    function renderFilterButtons(){
+      const container = document.getElementById('filterContainer');
+      container.innerHTML = '';
+      getCategories().forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn';
+        btn.type = 'button';
+        btn.textContent = cat;
+        btn.setAttribute('aria-pressed', cat === currentFilter ? 'true' : 'false');
+        btn.addEventListener('click', () => {
+          currentFilter = cat;
+          currentPage = 1;
+          document.querySelectorAll('.filter-btn').forEach(b => b.setAttribute('aria-pressed','false'));
+          btn.setAttribute('aria-pressed','true');
+          applyFilter();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function applyFilter(){
+      if(currentFilter === 'Semua') filteredItems = [...menuData];
+      else filteredItems = menuData.filter(i => (i.tag || 'Lainnya') === currentFilter);
+      renderMenuPage();
+      renderPagination();
+    }
+
+    function renderMenuPage(){
+      const menuGrid = document.getElementById('menuGrid');
+      menuGrid.innerHTML = '';
+
+      // Pagination logic
+      const totalItems = filteredItems.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+      if(currentPage > totalPages) currentPage = totalPages;
+
+      const start = (currentPage - 1) * pageSize;
+      const pageItems = filteredItems.slice(start, start + pageSize);
+
+      pageItems.forEach(item => menuGrid.appendChild(createCard(item)));
+
+      // If no items
+      if(pageItems.length === 0){
+        const no = document.createElement('div');
+        no.textContent = 'Tidak ada menu untuk kategori ini.';
+        no.style.color = 'var(--teks-sekunder)';
+        menuGrid.appendChild(no);
+      }
+
+      // Update bottom pagination duplicate
+      renderPaginationContainers();
+    }
+
+    function renderPagination(){
+      const totalItems = filteredItems.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+      const createControls = (container) => {
+        container.innerHTML = '';
+
+        const prev = document.createElement('button');
+        prev.className = 'page-btn';
+        prev.type = 'button';
+        prev.textContent = '‹ Prev';
+        prev.disabled = currentPage <= 1;
+        prev.setAttribute('aria-disabled', prev.disabled ? 'true' : 'false');
+        prev.addEventListener('click', () => { if(currentPage > 1) { currentPage--; renderMenuPage(); renderPagination(); }});
+        container.appendChild(prev);
+
+        // page numbers (limit to reasonable range)
+        const maxShown = 5;
+        let start = Math.max(1, currentPage - Math.floor(maxShown/2));
+        let end = Math.min(totalPages, start + maxShown - 1);
+        if(end - start < maxShown - 1) start = Math.max(1, end - maxShown + 1);
+
+        for(let p = start; p <= end; p++){
+          const btn = document.createElement('button');
+          btn.className = 'page-btn';
+          btn.type = 'button';
+          btn.textContent = p;
+          btn.setAttribute('aria-current', p === currentPage ? 'true' : 'false');
+          btn.addEventListener('click', () => { currentPage = p; renderMenuPage(); renderPagination(); });
+          container.appendChild(btn);
+        }
+
+        const next = document.createElement('button');
+        next.className = 'page-btn';
+        next.type = 'button';
+        next.textContent = 'Next ›';
+        next.disabled = currentPage >= totalPages;
+        next.setAttribute('aria-disabled', next.disabled ? 'true' : 'false');
+        next.addEventListener('click', () => { if(currentPage < totalPages) { currentPage++; renderMenuPage(); renderPagination(); }});
+        container.appendChild(next);
+      };
+
+      const top = document.getElementById('paginationContainer');
+      const bottom = document.getElementById('paginationContainerBottom');
+      createControls(top);
+      createControls(bottom);
+    }
+
+    function renderPaginationContainers(){
+      // keep shallow sync (just refresh top/bottom)
+      renderPagination();
+    }
+
+    // Modal logic (aksesibel)
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalImage = document.getElementById('modalImage');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalTag = document.getElementById('modalTag');
+    const modalClose = document.getElementById('modalClose');
+    const modalOrder = document.getElementById('modalOrder');
+    let lastFocusedElement = null;
+
+    function openModal(item){
+      lastFocusedElement = document.activeElement;
+      modalTitle.textContent = item.name;
+      modalDescription.textContent = item.description || 'Deskripsi tidak tersedia.';
+      modalPrice.textContent = item.price || 'Rp --.--';
+      modalTag.textContent = item.tag || '';
+      modalImage.alt = item.name;
+      modalImage.src = item.images && item.images.default ? item.images.default : '';
+      const srcset = buildSrcset(item.images);
+      if(srcset) modalImage.srcset = srcset;
+      modalImage.sizes = '(max-width:600px) 100vw, 720px';
+
+      const message = `Halo Mas Igek, saya mau pesan: ${item.name} (${item.price || ''}).`;
+      modalOrder.href = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+      modalOverlay.classList.add('open');
+      modalOverlay.setAttribute('aria-hidden','false');
+      document.getElementById('main-content').setAttribute('aria-hidden','true');
+      modalClose.focus();
+      document.addEventListener('focus', trapFocus, true);
+    }
+
+    function closeModal(){
+      modalOverlay.classList.remove('open');
+      modalOverlay.setAttribute('aria-hidden','true');
+      document.getElementById('main-content').removeAttribute('aria-hidden');
+      if(lastFocusedElement) lastFocusedElement.focus();
+      document.removeEventListener('focus', trapFocus, true);
+    }
+
+    function trapFocus(e){
+      if(!modalOverlay.contains(e.target)){
+        e.stopPropagation();
+        modalClose.focus();
+      }
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', (ev) => { if(ev.target === modalOverlay) closeModal(); });
+    document.addEventListener('keydown', (ev) => { if(ev.key === 'Escape' && modalOverlay.classList.contains('open')) closeModal(); });
+
+    // Initial render
+    function populateAndalan(){
+      const andalanGrid = document.getElementById('andalanGrid');
+      andalanGrid.innerHTML = '';
+      menuData.slice(0,5).forEach(item => andalanGrid.appendChild(createCard(item)));
+    }
+
+    // NAV logic
+    document.addEventListener('DOMContentLoaded', () => {
+      const navLinks = document.querySelectorAll('nav a[data-page]');
+      const pages = document.querySelectorAll('main section.page');
+
+      function bukaHalaman(namaHalaman){
+        pages.forEach(p => {
+          if(p.id === `page-${namaHalaman}`) { p.hidden = false; p.removeAttribute('aria-hidden'); }
+          else { p.hidden = true; p.setAttribute('aria-hidden','true'); }
+        });
+        navLinks.forEach(link => {
+          if(link.dataset.page === namaHalaman) link.setAttribute('aria-current','page');
+          else link.removeAttribute('aria-current');
+        });
+        document.getElementById('main-content').focus();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      navLinks.forEach(a => { a.addEventListener('click', (ev) => { ev.preventDefault(); bukaHalaman(a.dataset.page); }); });
+      document.getElementById('brand-link').addEventListener('click', (ev) => { ev.preventDefault(); bukaHalaman('beranda'); });
+
+      // setup filters & menus
+      renderFilterButtons();
+      applyFilter(); // will render pages & pagination
+      populateAndalan();
+      bukaHalaman('beranda');
+
+      // inject JSON-LD for structured menu data
+      injectJsonLd();
+    });
+
+    // JSON-LD Structured Data (Restaurant + Menu + MenuItems)
+    function extractNumericPrice(priceStr){
+      if(!priceStr) return null;
+      const digits = priceStr.replace(/[^\d]/g,'');
+      if(!digits) return null;
+      // return as number (IDR)
+      return Number(digits);
+    }
+
+    function injectJsonLd(){
+      const restaurant = {
+        "@context":"https://schema.org",
+        "@type":"Restaurant",
+        "name":"Mas Igek",
+        "telephone":"+6281234567890",
+        "address":{
+          "@type":"PostalAddress",
+          "streetAddress":"Jl. Kuliner Premium No. 15",
+          "addressLocality":"(kota Anda)",
+          "addressCountry":"ID"
+        },
+        "openingHours":["Mo-Su 16:00-23:00"],
+        "servesCuisine":["Indonesian"],
+        "url":"https://example.com",
+        "sameAs":[`https://wa.me/${phoneNumber}`]
+      };
+
+      // Menu + MenuSection + MenuItem
+      const menu = {
+        "@context":"https://schema.org",
+        "@type":"Menu",
+        "name":"Menu Mas Igek",
+        "hasMenuSection":[]
+      };
+
+      // group items by tag into sections
+      const sections = {};
+      menuData.forEach(item => {
+        const sectionName = item.tag || 'Lainnya';
+        if(!sections[sectionName]) sections[sectionName] = [];
+        const menuItem = {
+          "@type":"MenuItem",
+          "name": item.name,
+          "description": item.description || undefined,
+          "image": item.images && item.images.default ? item.images.default : undefined
+        };
+        const numPrice = extractNumericPrice(item.price);
+        if(numPrice){
+          menuItem.offers = {
+            "@type":"Offer",
+            "price": numPrice,
+            "priceCurrency": "IDR",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "IDR",
+              "price": numPrice
+            }
+          };
+        }
+        sections[sectionName].push(menuItem);
+      });
+
+      for(const [name, items] of Object.entries(sections)){
+        menu.hasMenuSection.push({
+          "@type":"MenuSection",
+          "name": name,
+          "hasMenuItem": items
+        });
+      }
+
+      // Combine into one JSON-LD array
+      const jsonLd = [restaurant, menu];
+      const script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.text = JSON.stringify(jsonLd, null, 2);
+      document.head.appendChild(script);
+    }
+  </script>
+</body>
+</html>
